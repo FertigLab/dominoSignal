@@ -63,13 +63,13 @@ inference from single-cell data by dominoSignal.” *Bioinformatics*,
 
 Cherry C, Mitchell J, Nagaraj S, Krishnan K, Lvovs D, Fertig E,
 Elisseeff J (2026). *dominoSignal: Cell Communication Analysis for
-Single Cell RNA Sequencing*. R package version 1.7.1,
+Single Cell RNA Sequencing*. R package version 2.1.0,
 <https://bioconductor.org/packages/dominoSignal>.
 
     @Manual{,
       title = {dominoSignal: Cell Communication Analysis for Single Cell RNA Sequencing},
       author = {Christopher Cherry and Jacob T Mitchell and Sushma Nagaraj and Kavita Krishnan and Dmitrijs Lvovs and Elana Fertig and Jennifer Elisseeff},
       year = {2026},
-      note = {R package version 1.7.1},
+      note = {R package version 2.1.0},
       url = {https://bioconductor.org/packages/dominoSignal},
     }

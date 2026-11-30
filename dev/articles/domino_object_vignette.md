@@ -580,7 +580,7 @@ dom_info(dom)
 #> NULL
 #> 
 #> $build_version
-#> [1] "1.7.1"
+#> [1] "2.1.0"
 ```
 
 ## Related articles
@@ -613,15 +613,15 @@ Date last built and session information:
 ``` r
 
 Sys.Date()
-#> [1] "2026-10-15"
+#> [1] "2026-11-30"
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -636,44 +636,44 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] dominoSignal_1.7.1
+#> [1] dominoSignal_2.1.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] DBI_1.3.0             httr2_1.3.0           formatR_1.14         
-#>   [4] biomaRt_2.68.0        rlang_1.3.0           magrittr_2.0.5       
-#>   [7] clue_0.3-68           GetoptLong_1.1.1      otel_0.2.0           
-#>  [10] matrixStats_1.5.0     compiler_4.6.1        RSQLite_3.53.3       
-#>  [13] png_0.1-9             systemfonts_1.3.2     vctrs_0.7.3          
+#>   [4] biomaRt_2.68.6        rlang_1.3.0           magrittr_2.0.5       
+#>   [7] clue_0.3-68           GetoptLong_1.1.1      otel_0.3.0           
+#>  [10] matrixStats_1.5.0     compiler_4.6.2        RSQLite_3.54.1       
+#>  [13] png_0.1-9             systemfonts_1.3.4     vctrs_0.7.3          
 #>  [16] stringr_1.6.0         pkgconfig_2.0.3       shape_1.4.6.1        
 #>  [19] crayon_1.5.3          fastmap_1.2.0         backports_1.5.1      
 #>  [22] dbplyr_2.6.0          XVector_0.52.0        rmarkdown_2.32       
 #>  [25] ragg_1.5.2            purrr_1.2.2           bit_4.6.0            
-#>  [28] xfun_0.61             cachem_1.1.0          jsonlite_2.0.0       
+#>  [28] xfun_0.62             cachem_1.1.0          jsonlite_2.0.0       
 #>  [31] progress_1.2.3        blob_1.3.0            broom_1.0.13         
-#>  [34] parallel_4.6.1        prettyunits_1.2.0     cluster_2.1.8.2      
+#>  [34] parallel_4.6.2        prettyunits_1.2.0     cluster_2.1.8.3      
 #>  [37] R6_2.6.1              bslib_0.12.0          stringi_1.8.9        
 #>  [40] RColorBrewer_1.1-3    car_3.1-5             jquerylib_0.1.4      
 #>  [43] Rcpp_1.1.2            Seqinfo_1.2.0         iterators_1.0.14     
-#>  [46] knitr_1.52            IRanges_2.46.0        Matrix_1.7-5         
+#>  [46] knitr_1.52            IRanges_2.46.0        Matrix_1.7-6         
 #>  [49] igraph_2.3.4          tidyselect_1.2.1      rstudioapi_0.19.0    
 #>  [52] abind_1.4-8           yaml_2.3.12           doParallel_1.0.17    
-#>  [55] codetools_0.2-20      curl_8.1.0            lattice_0.22-9       
+#>  [55] codetools_0.2-20      curl_8.2.0            lattice_0.23-1       
 #>  [58] tibble_3.3.1          plyr_1.8.9            Biobase_2.72.0       
-#>  [61] withr_3.0.3           KEGGREST_1.52.2       S7_0.2.2             
+#>  [61] withr_3.0.3           KEGGREST_1.52.2       S7_1.0.0             
 #>  [64] evaluate_1.0.5        desc_1.4.3            BiocFileCache_3.2.0  
 #>  [67] xml2_1.6.0            circlize_0.4.18       Biostrings_2.80.2    
 #>  [70] pillar_1.11.1         ggpubr_1.0.0          filelock_1.0.3       
-#>  [73] carData_3.0-6         foreach_1.5.2         stats4_4.6.1         
+#>  [73] carData_3.0-6         foreach_1.5.2         stats4_4.6.2         
 #>  [76] generics_0.1.4        S4Vectors_0.50.3      hms_1.1.4            
-#>  [79] ggplot2_4.0.3         scales_1.4.0          glue_1.8.1           
-#>  [82] tools_4.6.1           ggsignif_0.6.4        fs_2.1.0             
-#>  [85] grid_4.6.1            tidyr_1.3.2           AnnotationDbi_1.74.0 
+#>  [79] ggplot2_4.0.4         scales_1.4.0          glue_1.8.1           
+#>  [82] tools_4.6.2           ggsignif_0.6.4        fs_2.1.0             
+#>  [85] grid_4.6.2            tidyr_1.3.2           AnnotationDbi_1.74.0 
 #>  [88] colorspace_2.1-4      Formula_1.2-6         cli_3.6.6            
-#>  [91] kableExtra_1.4.1      textshaping_1.0.5     viridisLite_0.4.3    
+#>  [91] kableExtra_1.4.1      textshaping_1.1.0     viridisLite_0.4.3    
 #>  [94] svglite_2.2.2         ComplexHeatmap_2.28.0 dplyr_1.2.1          
-#>  [97] gtable_0.3.6          rstatix_1.1.0         sass_0.4.10          
+#>  [97] gtable_0.3.6          rstatix_1.1.0         sass_0.5.0           
 #> [100] digest_0.6.39         BiocGenerics_0.58.1   rjson_0.2.23         
-#> [103] htmlwidgets_1.6.4     farver_2.1.2          memoise_2.0.1        
-#> [106] htmltools_0.5.9       pkgdown_2.2.1         lifecycle_1.0.5      
-#> [109] httr_1.4.9            GlobalOptions_0.1.4   bit64_4.8.6
+#> [103] farver_2.1.2          memoise_2.0.1         htmltools_0.5.9      
+#> [106] pkgdown_2.2.1         lifecycle_1.0.5       httr_1.4.9           
+#> [109] GlobalOptions_0.1.4   bit64_4.8.6
 ```
