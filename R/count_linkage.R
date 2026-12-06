@@ -38,7 +38,8 @@ count_linkage <- function(link_summary, cluster, group.by = NULL, linkage = "rec
         return(unique(x[[cluster]][[linkage]]))
     })
     feature <- table(unlist(all_int_ls))
-    dframe <- data.frame(feature = names(feature), total_count = as.numeric(feature))
+    # as.character() keeps the feature column when no linkages are found (names() is then NULL)
+    dframe <- data.frame(feature = as.character(names(feature)), total_count = as.numeric(feature))
     if (!is.null(group.by)) {
         if (!group.by %in% colnames(link_summary@subject_meta)) {
             stop("group.by variable not present in subject_meta")
@@ -48,14 +49,14 @@ count_linkage <- function(link_summary, cluster, group.by = NULL, linkage = "rec
             g_index <- which(link_summary@subject_meta[[group.by]] == g)
             # need characters so subjects are looked up by name (not factor code)
             g_subjects <- as.character(link_summary@subject_meta[g_index, 1])
-            int_count <- list()
-            for (f in dframe[["feature"]]) {
+            # vapply() returns integer(0) rather than NULL when there are no features,
+            # so the group column is kept in an empty result
+            dframe[[g]] <- vapply(dframe[["feature"]], FUN.VALUE = integer(1), USE.NAMES = FALSE, FUN = function(f) {
                 count <- vapply(g_subjects, FUN.VALUE = logical(1), FUN = function(x) {
                     f %in% link_summary@subject_linkages[[x]][[cluster]][[linkage]]
                 })
-                int_count[[f]] <- sum(count)
-            }
-            dframe[[g]] <- unlist(int_count)
+                return(sum(count))
+            })
         }
     }
     return(dframe)
