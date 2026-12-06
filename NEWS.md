@@ -1,3 +1,11 @@
+# dominoSignal (Unreleased)
+
+## BREAKING CHANGES
+
+### Changed results
+
+- [BF] `count_linkage()` and `test_differential_linkages()` return the same columns when no linkages are found as when linkages are found. Previously, an empty result dropped the `feature` column, the per-group count columns, and (for `test_differential_linkages()`) the `total_n` and per-group `_n` columns, so code that selects these columns failed only for clusters without linkages. Results with linkages are unchanged.
+
 # dominoSignal v1.7.1 (October 12, 2026)
 
 ## BREAKING CHANGES

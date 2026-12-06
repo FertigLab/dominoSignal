@@ -113,6 +113,14 @@ test_that("test_differential_linkages returns expected results when no features 
         linkage = "rec"
     ))
 
-    expect_shape(missing_diff, dim = c(0, 8))
+    full_diff <- test_differential_linkages(
+        link_summary = tiny_linkage_summary,
+        cluster = names(tiny_linkage_summary@subject_linkages[[1]])[1],
+        group.by = "group",
+        linkage = "rec"
+    )
+    # an empty result has the same columns, in the same order and of the same class, as a non-empty one
+    expect_shape(missing_diff, dim = c(0, ncol(full_diff)))
+    expect_identical(lapply(missing_diff, class), lapply(full_diff, class))
     expect_true(all(is.na(missing_diff[1 , ])))
     })

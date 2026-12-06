@@ -118,13 +118,12 @@ test_differential_linkages <- function(
     )
     result_df <- cbind(result_df, count_append)
     # append total counts of subjects in each group and the total number of subjects
+    # rep() keeps these columns in an empty result, which cannot take a length-1 replacement
     total_n <- sum(subject_count[["total"]])
-    if (nrow(result_df) > 0) {
-        result_df[["total_n"]] <- total_n
-        for (g in group_levels) {
-            g_n <- as.numeric(subject_count[subject_count[[group.by]] == g, "total"])
-            result_df[[paste0(g, "_n")]] <- g_n
-        }
+    result_df[["total_n"]] <- rep(total_n, nrow(result_df))
+    for (g in group_levels) {
+        g_n <- as.numeric(subject_count[subject_count[[group.by]] == g, "total"])
+        result_df[[paste0(g, "_n")]] <- rep(g_n, nrow(result_df))
     }
     return(result_df)
 }

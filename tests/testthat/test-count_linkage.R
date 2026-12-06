@@ -151,6 +151,24 @@ test_that("count_linkage errors when group.by is not a subject_meta column", {
     )
 })
 
+test_that("count_linkage returns the same columns when no linkages are found", {
+    clust <- names(tiny_linkage_summary@subject_linkages[[1]])[1]
+    empty_links <- tiny_linkage_summary
+    empty_links@subject_linkages <- lapply(empty_links@subject_linkages, FUN = function(x) {
+        x[[clust]][["rec"]] <- character(0)
+        return(x)
+    })
+
+    full <- count_linkage(link_summary = tiny_linkage_summary, cluster = clust, group.by = "group", linkage = "rec")
+    out <- count_linkage(link_summary = empty_links, cluster = clust, group.by = "group", linkage = "rec")
+    expect_equal(nrow(out), 0)
+    expect_identical(lapply(out, class), lapply(full, class))
+
+    out_ungrouped <- count_linkage(link_summary = empty_links, cluster = clust, linkage = "rec")
+    expect_equal(nrow(out_ungrouped), 0)
+    expect_named(out_ungrouped, c("feature", "total_count"))
+})
+
 test_that("count_linkage total_count is always equal to the sum of the group counts", {
     dup_linksum <- tiny_linkage_summary
     dup_linksum@subject_linkages$dom1[[1]]$rec <- rep(dup_linksum@subject_linkages$dom1[[1]]$rec, 2)
