@@ -10,7 +10,8 @@ dom_network_items(dom, clusters = NULL, which_return = NULL)
 \item{dom}{a \code{\link[=domino]{domino()}} object containing a signaling network (\code{\link[=build_domino]{build_domino()}} was run)}
 
 \item{clusters}{vector indicating clusters to collate network items from.
-If left as NULL then all clusters will be included.}
+If left as NULL then all clusters will be included.
+Must match naming of clusters in the \code{\link[=domino]{domino()}} object.}
 
 \item{which_return}{string indicating whether to collate "features", "receptors", or "ligands".
 If NULL then a list of all three will be returned.}

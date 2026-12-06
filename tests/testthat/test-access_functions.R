@@ -41,3 +41,17 @@ test_that("dom_info returns creation variables, or NULL when absent", {
     dom@misc$create_vars <- list(tf_selection_method = "clusters")
     expect_equal(dom_info(dom)$create_variables, list(tf_selection_method = "clusters"))
 })
+
+test_that("dom_signaling errors on a cluster not present in the domino object", {
+    expect_error(dom_signaling(tiny_dom1, cluster = "bogus"), "cluster must be")
+    expect_error(
+        dom_signaling(tiny_dom1, cluster = dom_clusters(tiny_dom1)[1:2]),
+        "Length of cluster"
+    )
+})
+
+test_that("dom_network_items errors on clusters not present in the domino object", {
+    clust <- dom_clusters(tiny_dom1)[1]
+    expect_no_error(dom_network_items(tiny_dom1, clusters = clust))
+    expect_error(dom_network_items(tiny_dom1, clusters = c(clust, "bogus")), "clusters must be")
+})

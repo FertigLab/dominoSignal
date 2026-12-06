@@ -34,7 +34,8 @@ incoming_signalling_heatmap(
 
 \item{rec_clust}{Which cluster to select as the receptor. Must match naming of clusters in the \code{\link[=domino]{domino()}} object.}
 
-\item{clusts}{Vector of clusters to be included. If NULL then all clusters are used.}
+\item{clusts}{Vector of clusters to be included. If NULL then all clusters are used.
+Must match naming of clusters in the \code{\link[=domino]{domino()}} object.}
 
 \item{min_thresh}{Minimum signaling threshold for plotting. Defaults to -Inf for no threshold.}
 

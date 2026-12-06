@@ -165,3 +165,28 @@ test_that("count_linkage total_count is always equal to the sum of the group cou
     expect_no_error(count_dup <- count_linkage(link_summary = dup_linksum, cluster = names(dup_linksum@subject_linkages[[1]])[2], linkage = "rec"))
     expect_true(all(count_dup$total_count == length(dup_linksum@subject_linkages)))
 })
+
+test_that("count_linkage errors on a cluster not present in link_summary", {
+    expect_error(
+        count_linkage(link_summary = tiny_linkage_summary, cluster = "bogus", group.by = "group", linkage = "rec"),
+        "cluster must be"
+    )
+})
+
+test_that("count_linkage accepts a cluster present in only some subjects", {
+    clust <- names(tiny_linkage_summary@subject_linkages[[1]])[1]
+    link_sum <- tiny_linkage_summary
+    link_sum@subject_linkages$dom1[[clust]] <- NULL
+    link_sum@subject_linkages$dom2[[clust]] <- NULL
+
+    out <- count_linkage(link_summary = link_sum, cluster = clust, group.by = "group", linkage = "rec")
+    expect_equal(out$total_count, c(1, 1))
+    expect_equal(out$A, c(0, 0))
+    expect_equal(out$B, c(1, 1))
+
+    # the cluster must be present among the subjects included by subject_names
+    expect_error(
+        count_linkage(link_summary = link_sum, cluster = clust, linkage = "rec", subject_names = c("dom1", "dom2")),
+        "cluster must be"
+    )
+})

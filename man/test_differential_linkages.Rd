@@ -15,7 +15,8 @@ test_differential_linkages(
 \arguments{
 \item{link_summary}{a \code{\link[=linkage_summary]{linkage_summary()}} object}
 
-\item{cluster}{the name of the cell cluster being compared across multiple \code{\link[=domino]{domino()}} results}
+\item{cluster}{the name of the cell cluster being compared across multiple \code{\link[=domino]{domino()}} results.
+Must be present in the linkages of at least one subject included in the comparison.}
 
 \item{group.by}{the name of the column in \code{linkage_summary@subject_meta} by which to group subjects for counting.}
 

@@ -13,7 +13,7 @@ dom_signalling(dom, cluster = NULL)
 \item{dom}{a \code{\link[=domino]{domino()}} object that has been created with \code{\link[=create_domino]{create_domino()}}}
 
 \item{cluster}{either NULL to indicate global signaling or a specific cluster for which a signaling matrix
-is desired}
+is desired. Must match naming of clusters in the \code{\link[=domino]{domino()}} object.}
 }
 \value{
 A data frame containing the signaling score through each ligand (row) by each cluster (column) OR

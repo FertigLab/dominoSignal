@@ -134,6 +134,19 @@ test_that("mean_exp_by_cluster returns gene expression averaged over clusters.",
     expect_equal(mean_exp_by_cluster(dom = tiny_dom1, clusts = clust, genes = genes), mean_exp, tolerance = 1e-06)
 })
 
+test_that("summary_clusters returns the clusters of all subjects in order of first appearance", {
+    clusts <- names(tiny_linkage_summary@subject_linkages[[1]])
+    expect_equal(summary_clusters(tiny_linkage_summary), clusts)
+
+    link_sum <- tiny_linkage_summary
+    link_sum@subject_linkages$dom1[[clusts[1]]] <- NULL
+    link_sum@subject_linkages$dom2[[clusts[1]]] <- NULL
+    expect_setequal(summary_clusters(link_sum), clusts)
+
+    link_sum@subject_linkages <- lapply(link_sum@subject_linkages, function(x) list())
+    expect_identical(summary_clusters(link_sum), character(0))
+})
+
 test_that("lc function runs", {
     expect_equal(lc(list(a = 1:2, b = 3:4), "a"), 1:2)
 })

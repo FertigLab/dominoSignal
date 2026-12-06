@@ -191,7 +191,7 @@ by_cluster = FALSE) {
 #'
 #' @param dom a [domino()] object that has been created with [create_domino()]
 #' @param cluster either NULL to indicate global signaling or a specific cluster for which a signaling matrix
-#'   is desired
+#'   is desired. Must match naming of clusters in the [domino()] object.
 #' @return  A data frame containing the signaling score through each ligand (row) by each cluster (column) OR
 #'. a data frame containing the global summed signaling scores between receptors (rows) and ligands (columns)
 #'  of each cluster
@@ -204,7 +204,8 @@ by_cluster = FALSE) {
 #'
 dom_signaling <- function(dom, cluster = NULL) {
     check_arg(dom, allow_class = "domino", allow_len = 1)
-    check_arg(cluster, allow_class = c("character", "NULL"))
+    check_arg(cluster, allow_class = c("character", "NULL"), allow_len = c(0, 1),
+        allow_values = dom_clusters(dom))
     if (is.null(cluster)) {
         as.data.frame(slot(dom, "signaling"))
     } else {
@@ -272,6 +273,7 @@ dom_info <- function(dom) {
 #'   If NULL then a list of all three will be returned.
 #' @param clusters vector indicating clusters to collate network items from.
 #'   If left as NULL then all clusters will be included.
+#'   Must match naming of clusters in the [domino()] object.
 #' @return A vector containing all features, receptors, or ligands in the data set or a list containing all three.
 #' @export
 #' @family accessors
@@ -283,7 +285,7 @@ dom_info <- function(dom) {
 #' 
 dom_network_items <- function(dom, clusters = NULL, which_return = NULL) {
     check_arg(dom, allow_class = "domino", allow_len = 1)
-    check_arg(clusters, allow_class = c("character", "NULL"))
+    check_arg(clusters, allow_class = c("character", "NULL"), allow_values = dom_clusters(dom))
     check_arg(which_return, allow_class = c("character", "NULL"),
         allow_values = c("NULL", "features", "receptors", "ligands"),
         allow_len = c(0, 1))

@@ -8,7 +8,8 @@ NULL
 #' Statistical test for differential linkages across multiple domino results
 #'
 #' @param link_summary a [linkage_summary()] object
-#' @param cluster the name of the cell cluster being compared across multiple [domino()] results
+#' @param cluster the name of the cell cluster being compared across multiple [domino()] results.
+#'   Must be present in the linkages of at least one subject included in the comparison.
 #' @param group.by the name of the column in `linkage_summary@subject_meta` by which to group subjects for counting.
 #' @param linkage a stored linkage from the [domino()] object.
 #'   Can compare any of 'tfs', 'rec', 'incoming_lig', 'tfs_rec', or 'rec_lig'
