@@ -16,6 +16,7 @@ NULL
 #'
 #' @param dom A [domino()] object with network built ([build_domino()])
 #' @param clusts vector of clusters to be included. If NULL then all clusters are used.
+#'   Must match naming of clusters in the [domino()] object.
 #' @param min_thresh minimum signaling threshold for plotting. Defaults to -Inf for no threshold.
 #' @param max_thresh maximum signaling threshold for plotting. Defaults to Inf for no threshold.
 #' @param scale how to scale the values (after thresholding). Options are 'none', 'sqrt' for square root, or
@@ -43,7 +44,7 @@ signaling_heatmap <- function(
 ) {
 
     check_arg(dom, allow_class = "domino", allow_len = 1)
-    check_arg(clusts, allow_class = c("character", "NULL"))
+    check_arg(clusts, allow_class = c("character", "NULL"), allow_values = dom_clusters(dom))
     check_arg(min_thresh, allow_class = "numeric", allow_len = 1)
     check_arg(max_thresh, allow_class = "numeric", allow_len = 1)
     check_arg(scale, allow_class = "character", allow_len = 1, allow_values = c("none", "sqrt", "log"))
@@ -105,6 +106,7 @@ signalling_heatmap <- signaling_heatmap
 #' @param dom A [domino()] object with network built ([build_domino()])
 #' @param rec_clust Which cluster to select as the receptor. Must match naming of clusters in the [domino()] object.
 #' @param clusts Vector of clusters to be included. If NULL then all clusters are used.
+#'   Must match naming of clusters in the [domino()] object.
 #' @param min_thresh Minimum signaling threshold for plotting. Defaults to -Inf for no threshold.
 #' @param max_thresh Maximum signaling threshold for plotting. Defaults to Inf for no threshold.
 #' @param scale How to scale the values (after thresholding). Options are 'none', 'sqrt' for square root,
@@ -132,7 +134,7 @@ incoming_signaling_heatmap <- function(
 
     check_arg(dom, allow_class = "domino", allow_len = 1)
     check_arg(rec_clust, allow_class = "character", allow_len = 1, allow_values = dom_clusters(dom))
-    check_arg(clusts, allow_class = c("character", "NULL"))
+    check_arg(clusts, allow_class = c("character", "NULL"), allow_values = dom_clusters(dom))
     check_arg(min_thresh, allow_class = "numeric", allow_len = 1)
     check_arg(max_thresh, allow_class = "numeric", allow_len = 1)
     check_arg(scale, allow_class = "character", allow_len = 1, allow_values = c("none", "sqrt", "log"))

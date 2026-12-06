@@ -3,7 +3,8 @@
 #' Count occurrences of linkages across multiple domino results from a linkage summary
 #' 
 #' @param link_summary a [linkage_summary()] object
-#' @param cluster the name of the cell cluster being compared across multiple domino results
+#' @param cluster the name of the cell cluster being compared across multiple domino results.
+#'   Must be present in the linkages of at least one subject included in the comparison.
 #' @param group.by the name of the column in `linkage_summary@subject_meta` by which to group subjects for counting.
 #'  If NULL, only total counts of linkages for linkages in the cluster across all subjects is given.
 #' @param linkage a stored linkage from the [domino()] object.
@@ -34,6 +35,7 @@ count_linkage <- function(link_summary, cluster, group.by = NULL, linkage = "rec
     check_arg(subject_names, allow_class = c("factor", "character", "NULL"))
 
     link_summary <- filter_by_subject_names(link_summary, subject_names)
+    check_arg(cluster, allow_values = summary_clusters(link_summary))
     all_int_ls <- lapply(link_summary@subject_linkages, FUN = function(x) {
         return(unique(x[[cluster]][[linkage]]))
     })

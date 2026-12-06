@@ -116,3 +116,15 @@ test_that("test_differential_linkages returns expected results when no features 
     expect_shape(missing_diff, dim = c(0, 8))
     expect_true(all(is.na(missing_diff[1 , ])))
     })
+
+test_that("test_differential_linkages errors on a cluster not present in link_summary", {
+    expect_error(
+        test_differential_linkages(
+            link_summary = tiny_linkage_summary,
+            cluster = "bogus",
+            group.by = "group",
+            linkage = "rec"
+        ),
+        "cluster must be"
+    )
+})

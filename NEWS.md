@@ -1,3 +1,12 @@
+# dominoSignal (Unreleased)
+
+## BREAKING CHANGES
+
+### Stricter input checks and new errors
+
+- [BF] `dom_signaling()`, `dom_network_items()`, `count_linkage()`, and `test_differential_linkages()` now error when a requested cluster is not present. Previously, a misspelled cluster name returned an empty result that could not be distinguished from a cluster without signaling. For `count_linkage()` and `test_differential_linkages()`, the cluster must be present in at least one subject included in the comparison.
+- `signaling_heatmap()` and `incoming_signaling_heatmap()` now check `clusts` against the clusters in the `domino()` object and list the valid clusters in the error, instead of failing with `subscript out of bounds`. `dom_signaling()` likewise errors when more than one cluster is given.
+
 # dominoSignal v1.7.1 (October 12, 2026)
 
 ## BREAKING CHANGES

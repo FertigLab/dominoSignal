@@ -172,6 +172,17 @@ filter_by_subject_names <- function(link_summary, subject_names) {
     return(eval(bquote(subset(link_summary, subset = subject_names %in% .(subject_names)))))
 }
 
+#' List the clusters recorded in a linkage_summary object
+#'
+#' @param link_summary a [linkage_summary()] object
+#' @return A character vector of the unique cluster names present in the linkages of any subject
+#'   in `link_summary`, in order of first appearance
+#' @keywords internal
+summary_clusters <- function(link_summary) {
+    clusters <- lapply(link_summary@subject_linkages, names)
+    return(unique(as.character(unlist(clusters, use.names = FALSE))))
+}
+
 #' Generate ggplot colors
 #'
 #' Accepts a number of colors to generate and generates a ggplot color spectrum.

@@ -28,7 +28,8 @@ signalling_heatmap(
 \arguments{
 \item{dom}{A \code{\link[=domino]{domino()}} object with network built (\code{\link[=build_domino]{build_domino()}})}
 
-\item{clusts}{vector of clusters to be included. If NULL then all clusters are used.}
+\item{clusts}{vector of clusters to be included. If NULL then all clusters are used.
+Must match naming of clusters in the \code{\link[=domino]{domino()}} object.}
 
 \item{min_thresh}{minimum signaling threshold for plotting. Defaults to -Inf for no threshold.}
 
